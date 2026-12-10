@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-122554-E212-HardinA229531OneDefectWidthFiveRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $n$, let $a(n)$ be the number of colourings of an $n\\times 5$ array using colours $0,1,2$, with exactly one monochromatic bond and with colours introduced in row-major $0,1,2$ order, as specified below. Prove or disprove the empirical recurrence in OEIS A229531 for every integer $n\\ge 14$.\n\n$$\\begin{aligned}\na(n)={}&28a(n-1)-286a(n-2)+1290a(n-3)-2373a(n-4)\\\\\n&+304a(n-5)+3551a(n-6)-2846a(n-7)-546a(n-8)\\\\\n&+1308a(n-9)-505a(n-10)+76a(n-11)-4a(n-12).\n\\end{aligned}$$",
+          "title": "Hardin's OEIS A229531 recurrence for one-defect three-colour strips of width five",
+          "value": "The recurrence gives a fixed-length integer relation for all later terms of a literal graph-colouring count, closely connected to the three-state antiferromagnetic Potts model on a finite strip."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，设 $a(n)$ 为使用颜色 $0,1,2$ 的 $n\\times 5$ 数组染色数，要求恰有一条同色边，且按下述行优先规则依次引入颜色 $0,1,2$。证明或否证 OEIS A229531 中的经验递推式对所有整数 $n\\ge 14$ 成立。\n\n$$\\begin{aligned}\na(n)={}&28a(n-1)-286a(n-2)+1290a(n-3)-2373a(n-4)\\\\\n&+304a(n-5)+3551a(n-6)-2846a(n-7)-546a(n-8)\\\\\n&+1308a(n-9)-505a(n-10)+76a(n-11)-4a(n-12).\n\\end{aligned}$$",
+          "title": "Hardin 的 OEIS A229531 猜想：宽五单缺陷三色条带的递推式",
+          "value": "该递推式为一个具体的图染色计数给出适用于全部后续项的定长整数关系，与有限条带上的三态反铁磁 Potts 模型密切相关。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A229531 NAME, OFFSET (1,1), and FORMULA, first line beginning “Empirical: a(n) = 28*a(n-1)” and ending “for n > 13”. AUTHOR dates the entry Sep 25 2013.",
+        "path": "README.md",
+        "prior_credit": "The first FORMULA line of Hardin’s entry is labelled empirical and gives the recurrence for n > 13. The entry is dated 25 September 2013, while the recurrence line has no separate date or attribution. TrureTuring proves precisely this recurrence for the literal canonical array count in HardinA229531Strip.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "00ebe0ee2176c351f5ac8b7f82d5ce024528c259",
+        "sha256": "360a081e290315d3dc597b910d898527f1740e75b6b5d25b7aa42d6960ccb8d8"
+      },
+      "state": "preparing",
+      "target_digest": "c1a49619481120c9cf5e55304eda8b358129e11ba1fa62242b7c66dcffdb816d"
+    }
+  }
 }
