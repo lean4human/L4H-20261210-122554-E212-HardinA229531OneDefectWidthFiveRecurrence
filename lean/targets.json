@@ -24,6 +24,30 @@
           "value": "该递推式为一个具体的图染色计数给出适用于全部后续项的定长整数关系，与有限条带上的三态反铁磁 Potts 模型密切相关。"
         }
       },
+      "review": {
+        "boundary_cases": "The first recurrence occurs at height 14 and uses a(2) through a(13). Bond endpoints must lie in the rectangle, so there is no wraparound or vertical adjacency.",
+        "correspondence": {
+          "conclusion": "For every admissible height the literal count satisfies the displayed signed twelve-lag equality in ℤ.",
+          "correspondence": "The Lean variable n is height minus fourteen. The twelve fixed offsets 13 down to 2 carry the same signed coefficients as the corresponding lags 1 through 12 in both languages and in the OEIS source.",
+          "definitions": "The frozen count enumerates all maps Fin n × Fin 5 → Fin 3, counts monochromatic horizontal and crossed-diagonal bonds, and enforces the row-major order of first appearances.",
+          "hypotheses": "Rows have positive integer height, width is fixed at five, the alphabet is 0, 1, 2, the strip has open boundaries, the total monochromatic bond count is one, and the recurrence starts at height fourteen.",
+          "reviewer": "site-review-AZBywmjBs20uQv1FhwgdvWrZevjVTv7KwtiQhyFyHHU",
+          "scope": "The target covers the first empirical FORMULA line in OEIS A229531. The separate empirical generating function on line 243 and the reference to A229534 are outside this recurrence target.",
+          "source_statement": "OEIS A229531 NAME on saved HTML line 131 defines the sequence. OFFSET on line 184 starts it at one, and the first FORMULA line at 241 states the empirical recurrence for n > 13."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own count. A separate fixed proof submission identifies that count with the upstream literal count before applying HardinA229531Strip.result.",
+        "domains": "Positive integer heights, the finite five-column array with colours in Fin 3, its natural count, and signed arithmetic in ℤ for the equality.",
+        "evidence": {
+          "audit_sha256": "87137e2e9200ed78249dfb73bdfe45d06c68c2d43942107aacdbf2fcadcc68f2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f66e887c3cf3938b00eaa4bfe0dfe0e080531da0357e769ae2cd1dcec1102c1"
+        },
+        "nonvacuity": "At height 14, alternate colours 0 and 1 by column and recolour the last two sites of the last row to 2. Only their shared horizontal bond is monochromatic and colours first appear in canonical order.",
+        "preparer": "site-publication-00ebe0ee2176c351f5ac8b7f82d5ce024528c259",
+        "reviewer": "site-review-AZBywmjBs20uQv1FhwgdvWrZevjVTv7KwtiQhyFyHHU",
+        "source_sha256": "360a081e290315d3dc597b910d898527f1740e75b6b5d25b7aa42d6960ccb8d8",
+        "target_digest": "c1a49619481120c9cf5e55304eda8b358129e11ba1fa62242b7c66dcffdb816d"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "00ebe0ee2176c351f5ac8b7f82d5ce024528c259",
         "sha256": "360a081e290315d3dc597b910d898527f1740e75b6b5d25b7aa42d6960ccb8d8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c1a49619481120c9cf5e55304eda8b358129e11ba1fa62242b7c66dcffdb816d"
     }
   }

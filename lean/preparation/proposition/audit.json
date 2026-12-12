@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OEIS starts the sequence at one. Lean also gives a value at height zero, which is unused because the smallest recurrence argument is two.",
+      "clause": "literal-count",
+      "conclusion": "The cardinality of the filtered Finset.univ is the integer-valued sequence count before its coercion to ℤ for the recurrence.",
+      "definitions": "The width is fixed at five. The type Fin n × Fin 5 → Fin 3 has one colour in 0,1,2 at each position of the rectangle.",
+      "dependencies": "Finset.univ enumerates the finite array maps. The filter evaluates the literal defect and canonical predicates and needs no tabulated sequence values.",
+      "hypotheses": "The map must satisfy both the exact one-defect test and the row-major colour condition. The latter does not impose surjectivity.",
+      "nonvacuity": "At any height at least two, alternate 0 and 1 by column, then recolour the final two sites of the last row to 2. Their shared horizontal bond is the sole defect and 0 and 1 occur earlier.",
+      "quantifiers": "For each positive height the count ranges over all maps from the set of row and column positions to the three available colours.",
+      "scope_and_credit": "The domain comes from the OEIS NAME, and OFFSET is 1,1. The fixed TrureTuring definition a at lines 36–44 uses the same filtered cardinality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No pair steps past column five or the final row. In a single row the between-row bond set is never used by the counting recursion.",
+      "clause": "horizontal-and-crossed-bonds",
+      "conclusion": "Each bond has one occurrence. Within a row it is oriented from the smaller to the larger column, and between rows it is oriented from the earlier to the later row.",
+      "definitions": "The horizontal pairs use consecutive Fin 5 values. The antidiagonal pairs reverse their column order, and Prod.swap supplies the other diagonal in the inter-row set.",
+      "dependencies": "The edge sets use Finset.image and union. The row recursion contributes the horizontal set once per row and the inter-row set once per consecutive pair.",
+      "hypotheses": "Fin 4 generates only column pairs with both endpoints in range. The row-list recursion processes only consecutive rows that actually exist.",
+      "nonvacuity": "For each positive height the four horizontal pairs per row are present, and at heights at least two both diagonal directions connect the first two rows.",
+      "quantifiers": "Every row has four within-row pairs, and every pair of consecutive rows has four adjacent-column pairs in each diagonal direction.",
+      "scope_and_credit": "The three directions elaborate the wording of the OEIS NAME. The graph has open boundaries and excludes vertical bonds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty row list contributes zero. A single row contributes only horizontal defects, and distinct diagonal families count distinct bonds.",
+      "clause": "exactly-one-monochromatic-bond",
+      "conclusion": "An array passes the defect test precisely when it has one monochromatic horizontal, diagonal or antidiagonal bond in total.",
+      "definitions": "bondDefects counts a filtered edge exactly when the colours at its two endpoints agree. defects adds these counts across the row list.",
+      "dependencies": "List.ofFn preserves row order. bondDefects uses equality of Fin 3 values, and tailDefects sums inter-row and within-row counts over existing rows.",
+      "hypotheses": "The budget is exactly one. Arrays with no monochromatic bonds or with two or more are filtered out regardless of the colour rule.",
+      "nonvacuity": "In an alternating-column colouring of height at least two, assigning 2 to both final sites of the last row creates exactly their shared horizontal defect.",
+      "quantifiers": "For every candidate array, the equality to one concerns the global sum over the whole array and all three types of bond.",
+      "scope_and_credit": "Exactly one mistake is part of the OEIS NAME. The finished recurrence applies to this one-defect sequence for width five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An initial site in a nonempty array must have colour 0. Later appearances need only one earlier witness for each smaller colour.",
+      "clause": "row-major-canonical-colours",
+      "conclusion": "The filter enforces the order of first occurrences among colours that appear, so 0 appears first and 2 needs both 0 and 1 earlier.",
+      "definitions": "The literal condition is Canonical under the order pulled back along finProdFinEquiv. The column varies first within each consecutive row.",
+      "dependencies": "The predicate is decided on the finite position and colour types. Its earlier-site comparison is the lifted row-major order in the definition of a.",
+      "hypotheses": "Existence of an earlier colour is required only when a larger colour occurs. For example, a site with colour 0 triggers no smaller-colour obligation.",
+      "nonvacuity": "At heights at least two, the first row of the alternating-column example starts 0,1 and the first 2 occurs in its last row.",
+      "quantifiers": "At every site, every colour smaller than its value has some witness site earlier in the row-major order.",
+      "scope_and_credit": "This translates the OEIS phrase about introducing colours in row-major 0..2 order and is the normalization used by the fixed count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first instance is n = 0 in Lean, giving source height 14. The lowest lagged term is then a(2), within the positive OEIS offset.",
+      "clause": "all-heights-at-least-fourteen",
+      "conclusion": "The positive proposition asserts the recurrence for all eligible heights. The fixed theorem result n proves that direction.",
+      "definitions": "The Lean binder is an offset rather than the source height. Replacing every source occurrence of h with n + 14 aligns the two conventions.",
+      "dependencies": "The natural-number additions encode the arguments directly, and the count is coerced to ℤ for the signed equality.",
+      "hypotheses": "The condition h ≥ 14 is built into the shift. The target carries no extra hypotheses about the sequence or the allowed height.",
+      "nonvacuity": "There is an instance at height fourteen and one for each higher integer height. The condition is independent of finite tabulations.",
+      "quantifiers": "The source quantifies over every integer height h greater than 13. The Lean natural parameter n ranges over exactly those heights via h = n + 14.",
+      "scope_and_credit": "FORMULA line 241 says n > 13. TrureTuring issue #31121 and the fixed result use this same complete range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first height h = 14, the lag-one and lag-twelve terms are a(13) and a(2). Every other lag lies between those two arguments.",
+      "clause": "signed-twelve-lag-recurrence",
+      "conclusion": "Term j uses a(h − j) with the same sign and integer coefficient as the first empirical OEIS line. The Lean counterpart is a(n + 14 − j) written with fixed offsets.",
+      "definitions": "The lag-one through lag-twelve coefficients are 28, −286, 1290, −2373, 304, 3551, −2846, −546, 1308, −505, 76 and −4.",
+      "dependencies": "The frozen target depends on its literal counting definitions and Mathlib. The separately cited result has the same signed equation after identifying the counts.",
+      "hypotheses": "All twelve lagged counts use the same width-five and exact-one definition. The signed arithmetic is over ℤ, so subtraction has its ordinary meaning.",
+      "nonvacuity": "The equality is checked for every height starting at fourteen. It states substantive signed relations between actual finite cardinalities.",
+      "quantifiers": "For every admissible height h, the one-defect count a(h) equals the signed linear combination of its twelve preceding counts.",
+      "scope_and_credit": "The first empirical recurrence is the exact scope of HardinA229531Strip.result. The next FORMULA line is a separate generating-function assertion credited to R. J. Mathar.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f66e887c3cf3938b00eaa4bfe0dfe0e080531da0357e769ae2cd1dcec1102c1",
+  "repository": "lean4human/L4H-20261210-122554-E212-HardinA229531OneDefectWidthFiveRecurrence",
+  "reviewer_operation": "site-review-AZBywmjBs20uQv1FhwgdvWrZevjVTv7KwtiQhyFyHHU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source NAME was checked for the width, alphabet, three bond directions, exact defect budget and row-major ordering. OFFSET and every coefficient and lag of the first empirical FORMULA line were checked against the frozen statement and Lean target, including the universal threshold and signed arithmetic. AUTHOR supplies the entry credit and date. The independent Mathar generating-function line has separate scope and credit.",
+  "source_digest": "360a081e290315d3dc597b910d898527f1740e75b6b5d25b7aa42d6960ccb8d8",
+  "target_id": "proposition"
+}
